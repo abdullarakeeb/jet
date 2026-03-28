@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX AVIATION - Where Luxury Meets Sky</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">
+                <div class="logo-text">APEX</div>
+                <div class="logo-subtitle">AVIATION</div>
+            </div>
+            <div class="preloader-progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="preloader-text">LOADING EXCELLENCE</div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-follower"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-logo">
+            <div class="logo-text">APEX</div>
+            <div class="logo-subtitle">AVIATION</div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="#about" class="nav-link">APEX</a></li>
+            <li><a href="#fleet" class="nav-link">FLEET</a></li>
+            <li><a href="#experience" class="nav-link">EXPERIENCE</a></li>
+            <li><a href="#destinations" class="nav-link">DESTINATIONS</a></li>
+        </ul>
+        
+        <button class="btn-contact" id="btnContact">
+            <span>CONTACT US</span>
+        </button>
+        
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <video id="bgVideo" autoplay muted loop playsinline preload="auto" poster="">
+                <source src="video/jet background video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <canvas id="bgCanvas"></canvas>
+        </div>
+        <div class="hero-overlay"></div>
+        
+        <!-- Video Sound Control -->
+        <div class="video-sound-control" id="videoSoundControl">
+            <button class="sound-toggle" id="soundToggle">
+                <svg class="sound-icon sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                <svg class="sound-icon sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+            </button>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-label">
+                <div class="label-line"></div>
+                <div class="label-text">PRIVATE JET CHARTER</div>
+                <div class="label-line"></div>
+            </div>
+            
+            <h1 class="hero-title">
+                <span class="title-line">WHERE</span>
+                <span class="title-line">LUXURY</span>
+                <span class="title-line">MEETS SKY</span>
+            </h1>
+            
+            <p class="hero-description">
+                Experience the pinnacle of private aviation. From bespoke interiors to 
+                unparalleled service, every journey is a masterpiece in the making.
+            </p>
+            
+            <div class="hero-cta">
+                <button class="btn-primary">
+                    <span>BOOK YOUR FLIGHT</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+                <button class="btn-secondary">
+                    <span>EXPLORE FLEET</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number" data-target="15">0</div>
+                <div class="stat-label">YEARS EXPERIENCE</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="8500">0</div>
+                <div class="stat-label">FLIGHTS COMPLETED</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="180">0</div>
+                <div class="stat-label">DESTINATIONS</div>
+            </div>
+        </div>
+        
+        <div class="hero-scroll">
+            <span>SCROLL TO EXPLORE</span>
+            <div class="scroll-indicator"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">01</div>
+                <h2 class="section-title">THE APEX<br>DIFFERENCE</h2>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="text-large">
+                        We don't just fly you to destinations. 
+                        <span class="highlight">We elevate every moment.</span>
+                    </p>
+                    
+                    <p class="text-body">
+                        For over 15 years, APEX Aviation has redefined luxury air travel. Our fleet 
+                        of meticulously maintained aircraft, coupled with world-class service, ensures 
+                        that your journey is as memorable as your destination.
+                    </p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Unmatched Fleet</h3>
+                                <p>The world's most advanced private jets, maintained to perfection.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>24/7 Concierge</h3>
+                                <p>Round-the-clock service tailored to your every need.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Global Access</h3>
+                                <p>Reach 180+ destinations across all continents.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-visual">
+                    <div class="visual-card">
+                        <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?w=800&q=80'); background-size: cover; background-position: center;"></div>
+                        <div class="card-overlay">
+                            <div class="card-label">LUXURY REDEFINED</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fleet Section -->
+    <section class="fleet" id="fleet">
+        <div class="container">
+            <div class="fleet-header">
+                <div class="section-number">02</div>
+                <h2 class="section-title">OUR<br>FLEET</h2>
+            </div>
+        </div>
+        
+        <div class="fleet-slider">
+            <div class="fleet-track">
+                <!-- Fleet Item 1 - Gulfstream G700 -->
+                <div class="fleet-item">
+                    <div class="fleet-image">
+                        <img src="images/gulfstream-g700.jpg" alt="Gulfstream G700" class="fleet-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1583792388583-c5e0e6a7e026?w=800&q=70&auto=format&fit=crop'">
+                        <div class="fleet-badge">FLAGSHIP</div>
+                    </div>
+                    <div class="fleet-info">
+                        <div class="fleet-name">
+                            <div class="name-brand">GULFSTREAM</div>
+                            <div class="name-model">G700</div>
+                        </div>
+                        <p class="fleet-description">
+                            The pinnacle of business aviation. The G700 offers unprecedented range, 
+                            speed, and cabin comfort. With its ultramodern design and cutting-edge 
+                            technology, it redefines what's possible in private flight.
+                        </p>
+                        <div class="fleet-specs">
+                            <div class="spec">
+                                <div class="spec-label">RANGE</div>
+                                <div class="spec-value">13,890 KM</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-label">PASSENGERS</div>
+                                <div class="spec-value">19</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-label">MAX SPEED</div>
+                                <div class="spec-value">1,142 KM/H</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-label">CABIN SIZE</div>
+                                <div class="spec-value">17.35 M</div>
+                            </div>
+                        </div>
+                        <button class="btn-fleet">
+                            <span>BOOK NOW</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Fleet Item 2 - Bombardier Global 7500 -->
+                <div class="fleet-item">
+                    <div class="fleet-image">
+                        <img src="images/bombardier-global-7500.jpg" alt="Bombardier Global 7500" class="fleet-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=70&auto=format&fit=crop'">
+                        <div class="fleet-badge">ULTRA LONG RANGE</div>
+                    </div>
+                    <div class="fleet-info">
+                        <div class="fleet-name">
+                            <div class="name-brand">BOMBARDIER</div>
+                            <div class="name-model">GLOBAL 7500</div>
+                        </div>
+                        <p class="fleet-description">
+                            The world's longest-range purpose-built business jet. Experience exceptional 
+                            comfort with the smoothest ride and the industry's largest true four-zone cabin.
+                        </p>
+                        <div class="fleet-specs">
+                            <div class="spec">
+                                <div class="spec-label">RANGE</div>
+                                <div class="spec-value">14,260 KM</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-label">PASSENGERS</div>
+                                <div class="spec-value">17</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-label">MAX SPEED</div>
+                                <div class="spec-value">1,111 KM/H</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-label">CABIN SIZE</div>
+                                <div class="spec-value">16.59 M</div>
+                            </div>
+                        </div>
+                        <button class="btn-fleet">
+                            <span>BOOK NOW</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Fleet Item 3 - Dassault Falcon 8X -->
+                <div class="fleet-item">
+                    <div class="fleet-image">
+                        <img src="images/dassault-falcon-8x.jpg" alt="Dassault Falcon 8X" class="fleet-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1474302770737-173ee21bab63?w=800&q=70&auto=format&fit=crop'">
+                        <div class="fleet-badge">EFFICIENCY</div>
+                    </div>
+                    <div class="fleet-info">
+                        <div class="fleet-name">
+                            <div class="name-brand">DASSAULT</div>
+                            <div class="name-model">FALCON 8X</div>
+                        </div>
+                        <p class="fleet-description">
+                            Combining legendary performance with ultimate comfort. The Falcon 8X delivers 
+                            an unrivaled blend of range, flexibility, and fuel efficiency.
+                        </p>
+                        <div class="fleet-specs">
+                            <div class="spec">
+                                <div class="spec-label">RANGE</div>
+                                <div class="spec-value">11,945 KM</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-label">PASSENGERS</div>
+                                <div class="spec-value">16</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-label">MAX SPEED</div>
+                                <div class="spec-value">1,075 KM/H</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-label">CABIN SIZE</div>
+                                <div class="spec-value">13.31 M</div>
+                            </div>
+                        </div>
+                        <button class="btn-fleet">
+                            <span>BOOK NOW</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="fleet-controls">
+                <button class="fleet-nav fleet-prev">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"></path>
+                    </svg>
+                </button>
+                <div class="fleet-dots"></div>
+                <button class="fleet-nav fleet-next">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">03</div>
+                <h2 class="section-title">THE APEX<br>EXPERIENCE</h2>
+            </div>
+            
+            <div class="experience-grid">
+                <div class="experience-card">
+                    <div class="card-number">01</div>
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                    </div>
+                    <h3>Bespoke Interiors</h3>
+                    <p>Every cabin is a masterpiece. Custom-designed interiors that reflect your unique style and preferences.</p>
+                </div>
+                
+                <div class="experience-card">
+                    <div class="card-number">02</div>
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <h3>Michelin-Grade Cuisine</h3>
+                    <p>World-class chefs prepare exquisite meals tailored to your taste, served at 40,000 feet.</p>
+                </div>
+                
+                <div class="experience-card">
+                    <div class="card-number">03</div>
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <h3>Seamless Scheduling</h3>
+                    <p>Fly on your schedule. Book with as little as 4 hours notice for ultimate flexibility.</p>
+                </div>
+                
+                <div class="experience-card">
+                    <div class="card-number">04</div>
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <h3>Elite Crew</h3>
+                    <p>Highly trained pilots and staff with decades of combined experience ensuring your safety and comfort.</p>
+                </div>
+                
+                <div class="experience-card">
+                    <div class="card-number">05</div>
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <h3>Absolute Discretion</h3>
+                    <p>Your privacy is paramount. Every flight is conducted with the utmost confidentiality.</p>
+                </div>
+                
+                <div class="experience-card">
+                    <div class="card-number">06</div>
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                        </svg>
+                    </div>
+                    <h3>Ground Services</h3>
+                    <p>Luxury ground transportation, concierge services, and VIP handling at every destination.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section class="destinations" id="destinations">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">04</div>
+                <h2 class="section-title">PREMIER<br>DESTINATIONS</h2>
+            </div>
+            
+            <div class="destinations-grid">
+                <div class="dest-card">
+                    <div class="dest-image dest-dubai" style="background-image: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=70'); background-size: cover; background-position: center;"></div>
+                    <div class="dest-info">
+                        <h3>Dubai</h3>
+                        <div class="dest-country">UNITED ARAB EMIRATES</div>
+                    </div>
+                </div>
+                
+                <div class="dest-card">
+                    <div class="dest-image dest-monaco" style="background-image: url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=600&q=70'); background-size: cover; background-position: center;"></div>
+                    <div class="dest-info">
+                        <h3>Monaco</h3>
+                        <div class="dest-country">FRENCH RIVIERA</div>
+                    </div>
+                </div>
+                
+                <div class="dest-card">
+                    <div class="dest-image dest-maldives" style="background-image: url('https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&q=70'); background-size: cover; background-position: center;"></div>
+                    <div class="dest-info">
+                        <h3>Maldives</h3>
+                        <div class="dest-country">INDIAN OCEAN</div>
+                    </div>
+                </div>
+                
+                <div class="dest-card">
+                    <div class="dest-image dest-stmoritz" style="background-image: url('https://images.unsplash.com/photo-1551524164-687a55dd1126?w=600&q=70'); background-size: cover; background-position: center;"></div>
+                    <div class="dest-info">
+                        <h3>St. Moritz</h3>
+                        <div class="dest-country">SWITZERLAND</div>
+                    </div>
+                </div>
+                
+                <div class="dest-card">
+                    <div class="dest-image dest-tokyo" style="background-image: url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=70'); background-size: cover; background-position: center;"></div>
+                    <div class="dest-info">
+                        <h3>Tokyo</h3>
+                        <div class="dest-country">JAPAN</div>
+                    </div>
+                </div>
+                
+                <div class="dest-card">
+                    <div class="dest-image dest-aspen" style="background-image: url('https://images.unsplash.com/photo-1605540436563-5bca919ae766?w=600&q=70'); background-size: cover; background-position: center;"></div>
+                    <div class="dest-info">
+                        <h3>Aspen</h3>
+                        <div class="dest-country">UNITED STATES</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="destinations-footer">
+                <p class="text-large">180+ Destinations Worldwide</p>
+                <p class="text-body">From cosmopolitan capitals to remote paradises, we connect you to the world's most exclusive locations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">05</div>
+                <h2 class="section-title">GET IN<br>TOUCH</h2>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <p class="text-large">Let's plan your next journey.</p>
+                    <p class="text-body">Our team is available 24/7 to assist with all your private aviation needs.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            <div>
+                                <div class="detail-label">PHONE</div>
+                                <a href="tel:+1234567890">+1 (234) 567-890</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <div>
+                                <div class="detail-label">EMAIL</div>
+                                <a href="mailto:contact@apexaviation.com">contact@apexaviation.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <div>
+                                <div class="detail-label">HEADQUARTERS</div>
+                                <span>New York, NY 10001</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" required>
+                        <label for="name">Full Name</label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="email" id="email" required>
+                        <label for="email">Email Address</label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="tel" id="phone" required>
+                        <label for="phone">Phone Number</label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="text" id="departure" required>
+                        <label for="departure">Departure City</label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="text" id="destination" required>
+                        <label for="destination">Destination</label>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <textarea id="message" rows="5" required></textarea>
+                        <label for="message">Message</label>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        <span>SEND MESSAGE</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="nav-logo">
+                        <div class="logo-text">APEX</div>
+                        <div class="logo-subtitle">AVIATION</div>
+                    </div>
+                    <p>Setting the standard for luxury private aviation since 2008.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>COMPANY</h4>
+                        <a href="#">About Us</a>
+                        <a href="#">Our Fleet</a>
+                        <a href="#">Destinations</a>
+                        <a href="#">Careers</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>SERVICES</h4>
+                        <a href="#">Private Charter</a>
+                        <a href="#">Aircraft Sales</a>
+                        <a href="#">Management</a>
+                        <a href="#">Maintenance</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>RESOURCES</h4>
+                        <a href="#">Blog</a>
+                        <a href="#">FAQs</a>
+                        <a href="#">Safety</a>
+                        <a href="#">Contact</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div>&copy; 2024 APEX Aviation. All rights reserved.</div>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+</html>
+
